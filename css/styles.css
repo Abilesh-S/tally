@@ -101,3 +101,27 @@ dialog::backdrop { background: rgba(0,0,0,.75); }
 .fill { height: 100%; background: #4caf7a; }
 .fill.warn { background: #e8b13b; }
 .fill.over { background: #ff6b6b; }
+
+/* ---- Step 5 ---- */
+.cal { background: var(--surface); border-radius: 16px; padding: 10px 8px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal-head span { text-align: center; color: var(--muted); font-size: .75rem; padding: 6px 0; }
+.cell { aspect-ratio: 1 / 1.05; background: none; border: 0; color: var(--text); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: .95rem; }
+.cell.blank { pointer-events: none; }
+.cell.today span { color: var(--accent); font-weight: 700; }
+.cell.sel { background: var(--accent); }
+.cell.sel span { color: #fff; }
+.dots { display: flex; gap: 3px; height: 6px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; }
+
+.day-head { display: flex; justify-content: space-between; margin: 18px 0 6px; font-weight: 600; }
+.ev { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2c2925; }
+.ev .time { width: 72px; flex: none; color: var(--accent); font-size: .85rem; font-weight: 600; padding-top: 2px; }
+.ev .info { flex: 1; min-width: 0; }
+.ev .info div:first-child { font-weight: 600; }
+.ev .info div:last-child { color: var(--muted); font-size: .85rem; }
+
+.sheet textarea { width: 100%; padding: 12px; border-radius: 10px; background: var(--bg); color: var(--text); border: 1px solid #444; font-size: 1rem; font-family: inherit; resize: vertical; }
+.sheet input[type=time] { padding: 10px; border-radius: 10px; background: var(--bg); color: var(--text); border: 1px solid #444; font-size: 1rem; }
+.check { display: flex; align-items: center; gap: 10px; color: var(--text); }
+.check input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }

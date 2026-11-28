@@ -1,6 +1,7 @@
 import { initDb, getSetting, setSetting } from "./db.js";
 import { initExpenses, reloadExpenses } from "./expenses.js";
 import { initCategories } from "./categories.js";
+import { initCalendar, reloadCalendar } from "./calendar.js";
 
 const CURRENCIES = [
   ["INR", "₹ Indian Rupee"], ["USD", "$ US Dollar"], ["EUR", "€ Euro"],
@@ -50,7 +51,8 @@ async function start() {
     location.reload(); // so all screens pick up the new currency
   });
   await initExpenses();
-  await initCategories(reloadExpenses);
+  await initCalendar();
+  await initCategories(async () => { await reloadExpenses(); await reloadCalendar(); });
 }
 start();
 
