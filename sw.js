@@ -1,5 +1,5 @@
-const CACHE = "tally-v4";
-const FILES = ["./", "index.html", "css/styles.css", "js/app.js", "js/db.js", "js/expenses.js", "js/lib/dexie.mjs", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
+const CACHE = "tally-v5";
+const FILES = ["./", "index.html", "css/styles.css", "js/app.js", "js/db.js", "js/expenses.js", "js/categories.js", "js/lib/dexie.mjs", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));

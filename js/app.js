@@ -1,7 +1,6 @@
 import { initDb, getSetting, setSetting } from "./db.js";
-import * as data from "./db.js";
-import { initExpenses } from "./expenses.js";
-window.data = data; // TEMPORARY, for testing in the console. Remove after Step 3.
+import { initExpenses, reloadExpenses } from "./expenses.js";
+import { initCategories } from "./categories.js";
 
 const CURRENCIES = [
   ["INR", "₹ Indian Rupee"], ["USD", "$ US Dollar"], ["EUR", "€ Euro"],
@@ -42,13 +41,16 @@ async function start() {
   fillSelect(settingsSelect, currency);
   if (!currency) onboarding.classList.remove("hidden");
 
-  document.getElementById("onboard-continue").addEventListener("click", async () => {
+    document.getElementById("onboard-continue").addEventListener("click", async () => {
     await setSetting("currency", onboardSelect.value);
-    settingsSelect.value = onboardSelect.value;
-    onboarding.classList.add("hidden");
+    location.reload();
   });
-  settingsSelect.addEventListener("change", () => setSetting("currency", settingsSelect.value));
+    settingsSelect.addEventListener("change", async () => {
+    await setSetting("currency", settingsSelect.value);
+    location.reload(); // so all screens pick up the new currency
+  });
   await initExpenses();
+  await initCategories(reloadExpenses);
 }
 start();
 

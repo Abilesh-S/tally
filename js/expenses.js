@@ -33,10 +33,10 @@ function dayLabel(ds) {
   return new Date(y, m - 1, d).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
 }
 
-function toast(msg) {
+function toast(msg, ms = 1800) {
   const t = $("#toast");
   t.textContent = msg; t.classList.remove("hidden");
-  setTimeout(() => t.classList.add("hidden"), 1800);
+  setTimeout(() => t.classList.add("hidden"), ms);
 }
 
 // ---------- screen ----------
@@ -48,6 +48,7 @@ function buildScreen() {
       <button id="m-next" class="icon-btn" aria-label="Next month">›</button>
     </div>
     <div class="summary" id="summary"></div>
+    <div id="budgets"></div>
     <input id="search" class="search" type="search" placeholder="Search notes or categories" />
     <div id="chips" class="chips"></div>
     <div id="list"></div>
@@ -91,7 +92,16 @@ function render() {
       <span>${all.length} ${all.length === 1 ? "entry" : "entries"}</span>
       ${top ? `<span>Top: ${esc(catById(Number(top[0]))?.name || "?")}</span>` : ""}
     </div>`;
-
+      const bars = cats.filter(c => c.budget > 0).map(c => {
+    const spent = byCat[c.id] || 0;
+    const pct = Math.min(100, Math.round((spent / c.budget) * 100));
+    const cls = spent > c.budget ? "over" : pct >= 80 ? "warn" : "";
+    return `<div class="bud">
+      <div class="bud-top"><span>${esc(c.name)}</span><span>${fmt.format(spent)} / ${fmt.format(c.budget)}</span></div>
+      <div class="bar"><div class="fill ${cls}" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join("");
+  $("#budgets").innerHTML = bars ? `<div class="summary"><div class="muted">Budgets</div>${bars}</div>` : "";
   // category chips
   $("#chips").innerHTML =
     `<button class="chip ${filterCat === null ? "on" : ""}">All</button>` +
@@ -146,6 +156,15 @@ function openSheet(exp = null) {
   if (!exp) setTimeout(() => $("#f-amount").focus(), 50);
 }
 const closeSheet = () => $("#sheet").classList.add("hidden");
+function budgetNote(catId, dateStr) {
+  if (dateStr.slice(0, 7) !== todayStr().slice(0, 7)) return null; // only for the current month
+  const c = catById(catId);
+  if (!c?.budget) return null;
+  const spent = all.filter(x => x.categoryId === catId).reduce((s, x) => s + x.amount, 0);
+  if (spent > c.budget) return `Over ${c.name} budget by ${fmt.format(spent - c.budget)}`;
+  if (spent >= c.budget * 0.8) return `${Math.round((spent / c.budget) * 100)}% of ${c.name} budget used`;
+  return null;
+}
 
 function wireSheet() {
   $("#sheet-close").onclick = closeSheet;
@@ -171,7 +190,8 @@ function wireSheet() {
       month = entry.date.slice(0, 7);
       closeSheet();
       await load();
-      toast(editing ? "Updated" : "Saved");
+      const note = budgetNote(entry.categoryId, entry.date);
+      toast(note || (editing ? "Updated" : "Saved"), note ? 3500 : 1800);
     } catch (err) {
       $("#f-error").textContent = err.message;
     }
@@ -193,5 +213,11 @@ export async function initExpenses() {
   cats = await listCategories("expense");
   buildScreen();
   wireSheet();
+  await load();
+}
+
+export async function reloadExpenses() {
+  cats = await listCategories("expense");
+  if (filterCat !== null && !catById(filterCat)) filterCat = null;
   await load();
 }
