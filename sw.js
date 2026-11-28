@@ -1,6 +1,5 @@
-const CACHE = "tally-v2"; // bump this (v2, v3...) every time you deploy changes
-const FILES = ["./", "index.html", "css/styles.css", "js/app.js", "manifest.json"];
-
+const CACHE = "tally-v3"; // bumped
+const FILES = ["./", "index.html", "css/styles.css", "js/app.js", "js/db.js", "js/lib/dexie.mjs", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
   self.skipWaiting();
