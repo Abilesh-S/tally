@@ -1,5 +1,6 @@
 import { initDb, getSetting, setSetting } from "./db.js";
 import * as data from "./db.js";
+import { initExpenses } from "./expenses.js";
 window.data = data; // TEMPORARY, for testing in the console. Remove after Step 3.
 
 const CURRENCIES = [
@@ -47,6 +48,7 @@ async function start() {
     onboarding.classList.add("hidden");
   });
   settingsSelect.addEventListener("change", () => setSetting("currency", settingsSelect.value));
+  await initExpenses();
 }
 start();
 
