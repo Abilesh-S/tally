@@ -1,4 +1,4 @@
-const CACHE = "tally-v1"; // bump this (v2, v3...) every time you deploy changes
+const CACHE = "tally-v2"; // bump this (v2, v3...) every time you deploy changes
 const FILES = ["./", "index.html", "css/styles.css", "js/app.js", "manifest.json"];
 
 self.addEventListener("install", e => {
