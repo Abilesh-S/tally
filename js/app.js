@@ -2,7 +2,8 @@ import { initDb, getSetting, setSetting } from "./db.js";
 import { initExpenses, reloadExpenses } from "./expenses.js";
 import { initCategories } from "./categories.js";
 import { initCalendar, reloadCalendar } from "./calendar.js";
-
+import { refreshDashboard } from "./dashboard.js";
+import { processRecurring, initRecurring } from "./recurring.js";
 const CURRENCIES = [
   ["INR", "₹ Indian Rupee"], ["USD", "$ US Dollar"], ["EUR", "€ Euro"],
   ["GBP", "£ British Pound"], ["AED", "د.إ UAE Dirham"], ["SGD", "S$ Singapore Dollar"]
@@ -18,6 +19,7 @@ function showView(name) {
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${name}`));
   document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
   document.getElementById("page-title").textContent = TITLES[name];
+    if (name === "dashboard") refreshDashboard();
 }
 document.querySelectorAll(".bottom-nav button").forEach(b =>
   b.addEventListener("click", () => showView(b.dataset.view))
@@ -50,10 +52,14 @@ async function start() {
     await setSetting("currency", settingsSelect.value);
     location.reload(); // so all screens pick up the new currency
   });
-  await initExpenses();
-  await initCalendar();
-  await initCategories(async () => { await reloadExpenses(); await reloadCalendar(); });
+    await processRecurring();
+    await initExpenses();
+    await initCalendar();
+    await initCategories(async () => { await reloadExpenses(); await reloadCalendar(); });
+    await initRecurring(reloadExpenses);
+    await refreshDashboard();
 }
+
 start();
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");

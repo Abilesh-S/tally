@@ -1,4 +1,5 @@
 import { listCategories, listExpensesByMonth, addExpense, updateExpense, deleteExpense, getSetting, todayStr } from "./db.js";
+import { createRule } from "./recurring.js";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -85,7 +86,7 @@ function render() {
   const byCat = {};
   all.forEach(x => (byCat[x.categoryId] = (byCat[x.categoryId] || 0) + x.amount));
   const top = Object.entries(byCat).sort((a, b) => b[1] - a[1])[0];
-  $("#summary").innerHTML = `
+    $("#summary").innerHTML = `
     <div class="muted">Spent this month</div>
     <div class="big">${fmt.format(total)}</div>
     <div class="meta">
@@ -127,7 +128,7 @@ function render() {
     const c = catById(x.categoryId);
     html += `<div class="row" data-id="${x.id}">
       <div class="dot" style="background:hsl(${hue(x.categoryId)} 55% 42%)">${esc((c?.name || "?")[0].toUpperCase())}</div>
-      <div class="info"><div>${esc(c?.name || "Unknown")}</div><div>${esc(x.note || "No note")}</div></div>
+      <div class="info"><div>${esc(c?.name || "Unknown")}${x.recurringId ? " ↻" : ""}</div><div>${esc(x.note || "No note")}</div></div>
       <div class="amt">${fmt.format(x.amount)}</div>
     </div>`;
   }
@@ -150,6 +151,9 @@ function openSheet(exp = null) {
   $("#f-date").value = exp ? exp.date : todayStr();
   formCat = exp ? exp.categoryId : (catById(lastCat) ? lastCat : cats[0]?.id);
   $("#f-error").textContent = "";
+  $("#f-repeat").checked = false;
+  $("#f-months").value = "3";
+  $("#rc-row").classList.toggle("hidden", !!exp);
   $("#f-delete").classList.toggle("hidden", !exp);
   renderFormCats();
   $("#sheet").classList.remove("hidden");
@@ -185,6 +189,7 @@ function wireSheet() {
     };
     try {
       if (editing) await updateExpense(editing.id, { ...entry, amount: Number(entry.amount) });
+      else if ($("#f-repeat").checked) await createRule({ ...entry, months: Number($("#f-months").value) });
       else await addExpense(entry);
       lastCat = formCat;
       month = entry.date.slice(0, 7);

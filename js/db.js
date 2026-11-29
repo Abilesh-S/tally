@@ -35,8 +35,9 @@ export const listCategories = type => db.categories.where("type").equals(type).t
 export const addCategory = (name, type) => db.categories.add({ name: name.trim(), type, budget: null });
 export const updateCategory = (id, changes) => db.categories.update(id, changes); // e.g. { name } or { budget }
 export async function deleteCategory(id) {
-  const used = (await db.expenses.where("categoryId").equals(id).count()) +
-               (await db.events.where("categoryId").equals(id).count());
+    const used = (await db.expenses.where("categoryId").equals(id).count()) +
+               (await db.events.where("categoryId").equals(id).count()) +
+               (await db.recurring.filter(r => r.categoryId === id && r.status === "active").count());
   if (used > 0) throw new Error("Category is in use. Move or delete its entries first.");
   return db.categories.delete(id);
 }

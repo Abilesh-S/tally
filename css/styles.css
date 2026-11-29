@@ -125,3 +125,37 @@ dialog::backdrop { background: rgba(0,0,0,.75); }
 .sheet input[type=time] { padding: 10px; border-radius: 10px; background: var(--bg); color: var(--text); border: 1px solid #444; font-size: 1rem; }
 .check { display: flex; align-items: center; gap: 10px; color: var(--text); }
 .check input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
+
+
+/* ---- Step 7 ---- */
+.hello { margin-bottom: 10px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.mini { background: var(--surface); border-radius: 16px; padding: 14px; }
+.mini strong { display: block; font-size: 1.2rem; margin-top: 4px; }
+.trend.up { color: #ff8a7a; }
+.trend.down { color: #6fcf97; }
+.sec-row { display: flex; justify-content: space-between; align-items: center; }
+.link { background: none; border: 0; color: var(--accent); font-weight: 600; font-size: .95rem; }
+.small { font-size: .85rem; }
+
+.alert { background: #3a2420; border: 1px solid #6b3b32; color: #ffb4a6; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: .9rem; }
+
+.bars { display: flex; gap: 8px; height: 120px; margin-top: 14px; }
+.bcol { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bar-wrap { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+.bar-v { width: 100%; border-radius: 6px 6px 2px 2px; background: #4a443d; }
+.bar-v.t { background: var(--accent); }
+.bcol span { font-size: .75rem; color: var(--muted); }
+
+.plan-h { margin: 14px 0 4px; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.plan { display: flex; gap: 10px; padding: 5px 0; }
+.plan .time { width: 70px; flex: none; color: var(--accent); font-size: .85rem; font-weight: 600; }
+.tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--bg); border: 1px solid #3a3631; font-size: .85rem; margin: 4px 6px 0 0; }
+
+
+/* ---- Step 6 ---- */
+.hidden { display: none !important; }
+.btn-col { display: grid; gap: 8px; }
+.check select, dialog select { width: auto; padding: 8px; border-radius: 8px; }
+dialog select { width: 100%; }
+dialog p { font-size: .9rem; line-height: 1.4; }
