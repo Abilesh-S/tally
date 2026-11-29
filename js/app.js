@@ -4,6 +4,9 @@ import { initCategories } from "./categories.js";
 import { initCalendar, reloadCalendar } from "./calendar.js";
 import { refreshDashboard } from "./dashboard.js";
 import { processRecurring, initRecurring } from "./recurring.js";
+import { initBackup } from "./backup.js";
+import { initReminders } from "./reminders.js";
+
 const CURRENCIES = [
   ["INR", "₹ Indian Rupee"], ["USD", "$ US Dollar"], ["EUR", "€ Euro"],
   ["GBP", "£ British Pound"], ["AED", "د.إ UAE Dirham"], ["SGD", "S$ Singapore Dollar"]
@@ -52,12 +55,14 @@ async function start() {
     await setSetting("currency", settingsSelect.value);
     location.reload(); // so all screens pick up the new currency
   });
-    await processRecurring();
-    await initExpenses();
-    await initCalendar();
-    await initCategories(async () => { await reloadExpenses(); await reloadCalendar(); });
-    await initRecurring(reloadExpenses);
-    await refreshDashboard();
+  await processRecurring();
+  await initExpenses();
+  await initCalendar();
+  await initCategories(async () => { await reloadExpenses(); await reloadCalendar(); });
+  await initRecurring(reloadExpenses);
+  await initBackup();
+  await initReminders();
+  await refreshDashboard();
 }
 
 start();
